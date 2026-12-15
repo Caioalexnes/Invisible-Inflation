@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or plan, please cite it as below."
+title: "The Range of Invisible Inflation: A Physical Floor and a Monetary Ceiling: Code, Data and Pre-Analysis Plan"
+version: "pap-v1.0"
+date-released: 2026-12-15
+authors:
+  - family-names: Cunha
+    given-names: "Caio A. F."
+    orcid: "https://orcid.org/0009-0008-2153-901X"
+    affiliation: "Independent researcher"
+repository-code: "https://github.com/Caioalexnes/Invisible-Inflation"
+license: MIT

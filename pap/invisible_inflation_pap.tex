@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[authoryear,round]{natbib}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcommand{\pending}[1]{\textcolor{red!70!black}{[\textbf{Pending:} #1]}}
+
+\title{The Range of Invisible Inflation:\\ A Physical Floor and a Monetary Ceiling\\[6pt]
+\large Pre-Analysis Plan}
+\author{Caio A. F. Cunha\\ \small Independent researcher, ORCID 0009-0008-2153-901X}
+\date{Version 1.0 \quad 15 December 2026 \quad \pending{DOI}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This plan specifies, before any series is downloaded, how the paper will measure invisible inflation: the part of the growth of nominal spending per person that is absorbed by real growth per person instead of showing up as higher prices. The design is descriptive. For the world and for each country, year by year from 1971 to 2024 and cumulatively, the paper reports a range rather than a point: a floor measured in joules and a ceiling measured in current money, neither of which uses a price index. Official price and output statistics enter only as a check that should fall inside the range. The plan fixes the counterfactual, the formulas, the treatment of the State and of human energy, the data, the tests, the predictions and the choices of implementation.
+\end{abstract}
+
+\section{Purpose and status of this plan}
+
+This document pre-specifies the analysis of a paper on invisible inflation, a concept introduced in the author's essay ``A Infla\c{c}\~ao Invis\'ivel''. It is deposited on Zenodo (\pending{DOI}), and its text is frozen in the tag \texttt{pap-v1.0} of the repository \url{https://github.com/Caioalexnes/Invisible-Inflation}, before any series used in the calculation is downloaded. Implementation details that this plan leaves open will be fixed in dated files in the folder \texttt{pap/} before each stage is run. Any deviation will be listed in the paper, with its date and its reason. Analyses not in this plan are reported apart, as exploratory.
+
+\paragraph{What the author had seen before writing the plan.}
+\begin{enumerate}[label=(\alph*)]
+\item In the author's essay on carbon dioxide \citep{cunha2026co2}, written earlier in December 2026: world primary energy by source from 1965 to 2024, and real GDP, primary energy and CO$_2$ emissions from 1970 to 2024 for the world, China, Brazil, Japan, Sweden and Iceland.
+\item In the review of the essay ``A Infla\c{c}\~ao Invis\'ivel'' on 14 and 15 December 2026: the money stock M2, nominal GDP, the yields of 3-month bills and 10-year bonds and the velocity of M2 of the United States from 2019 to 2025, and foreign-exchange reserves by country.
+\item The world primary energy of 2024 from (a), used in this plan only for the order of magnitude of human energy (Section~\ref{sec:estado}).
+\item The descriptions of the sources in Table~\ref{tab:fontes}, but no series beyond those in (a) and (b).
+\end{enumerate}
+No floor or ceiling had been calculated when the plan was written.
+
+\section{Question and design}
+
+The question is how much of the growth of spending in money per person, in each year, was absorbed by real growth per person instead of turning into higher prices. The answer is a range: the floor comes from physics, the ceiling comes from money, and neither uses a price index.
+
+\begin{itemize}
+\item \textbf{Design.} Descriptive. The paper measures a quantity; it makes no causal claim.
+\item \textbf{Statement the indicator supports.} ``Invisible inflation was at least $X$ and at most $Y$'', for the world and for each country.
+\item \textbf{Scale.} The world, summing the countries. The floor is most robust for the world as a whole, because a country can export what uses much energy and the world cannot. Each country is reported with its own caveat.
+\item \textbf{Period.} 1971 to 2024, year by year and cumulatively.
+\item \textbf{Wealth.} Voluntary exchanges of goods and services. Spending by the State is therefore kept apart and is not counted as wealth.
+\item \textbf{International debate.} The productivity norm \citep{selgin1995}, the Austrian view of relative inflation \citep{klausinger2003}, the measurement of growth from night lights \citep{henderson2012,martinez2022}, and the accounting of useful work (Ayres and Warr, to verify before it is cited).
+\end{itemize}
+
+\section{Definitions and formulas}\label{sec:formulas}
+
+\paragraph{Counterfactual.} With neutral money, private nominal spending per person would stay constant, and every real gain per person would turn into lower prices. Total private nominal spending enters only as a sensitivity analysis: under it, population growth would count as invisible inflation.
+
+\paragraph{Variables, for each country and year.}
+\begin{itemize}
+\item $s$: growth of private nominal spending per person, in current money.
+\item $y$: true real growth per person, which is not observed directly.
+\item $\pi$: true inflation, defined by $1+s=(1+\pi)(1+y)$.
+\item $e$: growth of the energy used by the private sector per person, in joules, machines and human beings included.
+\end{itemize}
+
+\paragraph{Invisible inflation.} If prices did not fall, invisible inflation is the whole real growth. If they fell, only the part $s$ cancelled a fall. If spending did not grow, it is zero:
+\begin{equation}\label{eq:I}
+I = \max\bigl(0,\ \min(s,\ y)\bigr).
+\end{equation}
+
+\paragraph{Ceiling (money).} Invisible inflation is part of the growth of spending, so it cannot exceed it. The ceiling uses only values in current money, with no deflator:
+\begin{equation}\label{eq:T}
+T = \max(0,\ s) \ \ge\ I.
+\end{equation}
+
+\paragraph{Floor (physics).} If each private joule does not come to yield less value than before (assumption A1, $y \ge e$), the growth of energy does not exceed real growth:
+\begin{equation}\label{eq:P}
+P = \max\bigl(0,\ \min(s,\ e)\bigr) \ \le\ I.
+\end{equation}
+
+\paragraph{Visible inflation and the official check.} Visible inflation fills the space between invisible inflation and the ceiling. The official price index does not enter the bounds. It enters only the check: with official real GDP per person in place of $y$ in equation~\eqref{eq:I}, the official invisible inflation should fall between $P$ and $T$. Outside the range, either assumption A1 failed or the official data did.
+
+\paragraph{World aggregation, with no exchange rate.}
+\begin{itemize}
+\item $e$ for the world: growth of the direct sum of the private joules of all countries, divided by world population.
+\item $s$ for the world: mean of the countries' $s$, weighted by each country's share of world energy in the previous year.
+\end{itemize}
+
+\paragraph{Assumptions.}
+\begin{itemize}
+\item[A1.] Each private joule does not come to yield less value. It holds for the world over 1970 to 2024 (real GDP index 530 against primary energy 309, 1970\,=\,100) and fails for Brazil and Iceland \citep{cunha2026co2}.
+\item[A2.] The energy and spending series measure what they claim to measure.
+\item[A3.] The counterfactual is constant private nominal spending per person.
+\end{itemize}
+
+\section{The State, human beings and the energy of formation}\label{sec:estado}
+
+The State is measured and shown apart, never set to zero; the human being enters as two machines; formation enters as a stock, outside the floor.
+
+\paragraph{The State in three layers:} government financed by taxes, state-owned enterprises, and the private sector.
+\begin{itemize}
+\item In GDP, the output of government that has no market price is valued at what it cost \citep{unsna}. Higher public spending shows up as higher output by definition. Private spending therefore excludes government final consumption.
+\item In the first version, only government is taken out of spending. Public investment and state-owned enterprises stay inside the private sector, because no world series separates them. Countries with data enter later.
+\item The energy used by the State is published for almost no country. It enters as a range: the State's share of energy goes from zero to the government's share of nominal spending, and the floor uses the worst case. The range assumes that the State does not use proportionally more energy than money; countries with large armed forces may break this assumption.
+\end{itemize}
+
+\paragraph{The human being as two machines.}
+\begin{itemize}
+\item \textbf{Brain (the data center):} about 20~W per person. The brain accounts for about 20\% of the body's calories, and this rate barely changes with mental effort \citep{raichle2002}. A labourer and a lawyer have the same hardware; the difference lies in their formation.
+\item \textbf{Muscle (the tractor):} the rest of metabolism, which varies with physical activity. It has a limit of mechanical efficiency (near 25\%, to verify).
+\item \textbf{Order of magnitude:} 8.1 billion people at 2{,}000 to 2{,}900~kcal a day amount to 0.8 to 1.1~TW, or 4\% to 6\% of the 20~TW of world primary energy in 2024. Human energy weighs little in the aggregate floor and much in the analysis by area.
+\end{itemize}
+
+\paragraph{The energy of formation as a stock.} Years of schooling, with the person's metabolism and the energy of the school over that time, are embodied energy, like the energy that builds a data center. It does not enter the floor: the annual flow spent on schools and students is already in total energy, and adding the stock would count it twice. It enters the exploratory module on value per joule by area (Section~\ref{sec:modulos}).
+
+\section{Data and variables}\label{sec:dados}
+
+All series are public and cover almost every country, but no code or coverage has been verified yet. Before the calculation, each series receives its code, version, date of download, license and SHA-256 checksum.
+
+\begin{table}[h]
+\centering
+\caption{Sources}\label{tab:fontes}
+\footnotesize
+\begin{tabular}{p{2.6cm}p{5.0cm}p{3.6cm}p{2.6cm}}
+\toprule
+Term & Series & Source & Status \\
+\midrule
+$e$ (machines) & Primary energy consumption by country, substitution method; direct method as sensitivity & Our World in Data, from the Energy Institute and the EIA & used in \citet{cunha2026co2}; coverage to verify \\
+$e$ (human beings) & Population; food supply in kcal per person per day & World Bank (WDI); FAOSTAT & to verify \\
+$s$ & GDP in current local currency minus general government final consumption in current local currency, per person & World Bank (WDI) & codes to verify \\
+Check & GDP in constant local currency per person; consumer price index & World Bank (WDI) & to verify \\
+Formation & Mean years of schooling of the adult population & Barro and Lee, or UNDP & to verify \\
+Night lights & DMSP and VIIRS satellite night lights & NOAA and NASA & to verify \\
+Efficiency & Final energy by use and conversion efficiency & useful-energy (exergy) databases & source to choose \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Tests and predictions}\label{sec:testes}
+
+\paragraph{Tests.}
+\begin{enumerate}
+\item \textbf{Official check.} For each country and year, does the invisible inflation computed with official real GDP fall between the floor and the ceiling? The paper reports the share of country-years inside the range and lists those outside.
+\item \textbf{World floor.} Official real growth of the world per person stays above the growth of private joules per person, year by year and cumulatively (assumption A1).
+\item \textbf{Sensitivity.}
+  \begin{itemize}
+  \item world weights by energy or by GDP at market exchange rates;
+  \item bounds on the energy of the State;
+  \item with and without human energy;
+  \item primary energy by the substitution or the direct method;
+  \item counterfactual with total spending instead of spending per person.
+  \end{itemize}
+\item \textbf{Known case.} The United States in 2020, compared with the quarterly calculation in the essay ``A Infla\c{c}\~ao Invis\'ivel''.
+\end{enumerate}
+
+\paragraph{Predictions of the author (confirmed on 15 December 2026).}
+\begin{description}[leftmargin=0pt]
+\item[P1.] The world floor is above zero in most years.
+\item[P2.] The official check falls inside the range in most country-years, and the exceptions concentrate in countries that export energy-intensive products.
+\end{description}
+The floors of Brazil and Iceland are not predictions: they were already seen in \citet{cunha2026co2}.
+
+\section{Decisions and implementation choices}\label{sec:decisoes}
+
+\paragraph{Decisions of the author (15 December 2026).}
+\begin{enumerate}
+\item \textbf{Spending per person, not total.} With total spending held constant, population growth would count as invisible inflation, and a country that only gains workers would appear to have much of it. Per person, only the gain in productivity counts, which is the thesis of the essay. Per person is the main specification; total spending is a sensitivity analysis.
+\item \textbf{Energy of the State.} A range, with the State's share of energy between zero and the government's share of nominal spending. The floor uses the worst case.
+\item \textbf{Predictions.} P1 and P2 of Section~\ref{sec:testes}.
+\end{enumerate}
+
+\paragraph{Implementation choices.} Proposed by the AI assistant used in the preparation of the plan and accepted by the author with the plan.
+\begin{itemize}
+\item \textbf{World weights:} each country's share of world energy in the previous year; GDP at market exchange rates as sensitivity.
+\item \textbf{Private spending:} nominal GDP minus government final consumption. Public investment stays inside, for lack of a world series.
+\item \textbf{Hyperinflations:} a country with a very high $s$, such as Brazil around 1990, opens the world ceiling of that year. The world ceiling is reported with and without the countries whose nominal spending grew more than 40\% in the year.
+\item \textbf{Coverage:} world $e$ comes from the aggregate world series; world $s$ uses the countries with both series, and the share of world energy covered is reported for each year.
+\item \textbf{Human energy:} the FAO food supply as the high value and 2{,}000~kcal per person as the low value.
+\item \textbf{Cumulative values:} calculated from growth between the first and the last year of the period, not as the product of the annual floors.
+\item \textbf{Energy of formation:} outside the floor, so that it is not counted twice.
+\item \textbf{Primary energy:} the substitution method as the main series, as in \citet{cunha2026co2}; the direct method as sensitivity.
+\end{itemize}
+
+\section{Exploratory modules}\label{sec:modulos}
+
+The first version delivers only the range. Four modules come later and are reported in the exploratory part, apart from the registered one.
+\begin{enumerate}
+\item \textbf{Headroom to the physical limit.} For each kind of machine, muscle and brain included, the current efficiency against the limit of the second law, measured in exergy, so that every ceiling is 100\%. It shows how much gain in efficiency is still possible in each. Design limits, such as those of Betz and of Shockley and Queisser, appear as steps, not as ceilings.
+\item \textbf{Density by area.} The value per joule of each area, the energy of formation included, treated as a probability distribution. If the tail is heavy, the mean may not exist, and the result is reported as the median and percentiles. Test case: an artificial-intelligence company, with its human and machine energy against its revenue.
+\item \textbf{Night lights.} A map of the range by region and a check of official figures, as in \citet{henderson2012} and \citet{martinez2022}.
+\item \textbf{Central estimate.} A value inside the range, weighted by private spending or combining official data and night lights.
+\end{enumerate}
+
+\section{Outputs and reproducibility}
+
+\begin{itemize}
+\item \textbf{World series, 1971 to 2024:} floor, ceiling and official check, year by year and cumulatively, with a chart of the range by year.
+\item \textbf{Table by country and year:} floor, ceiling, official check and a mark for the years in which assumption A1 fails.
+\item \textbf{Repository:} dated raw data, SHA-256 checksums, numbered scripts in Python that reproduce every number, and the deposited version of this plan. Copies of the raw data whose licenses allow redistribution are deposited on Zenodo.
+\item \textbf{Figures:} only with data whose license allows commercial use.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
