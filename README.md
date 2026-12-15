@@ -16,7 +16,7 @@ only as a check that should fall inside the range.
 
 | Stage | State |
 |---|---|
-| Pre-analysis plan | `pap/invisible_inflation_pap.tex`, version 1.0, to be deposited on Zenodo and frozen in the tag `pap-v1.0` before any series used in the calculation is downloaded |
+| Pre-analysis plan | `pap/invisible_inflation_pap.tex`, version 1.0, deposited on Zenodo ([doi:10.5281/zenodo.25260199](https://doi.org/10.5281/zenodo.25260199)) and frozen in the tag `pap-v1.0`, before any series used in the calculation was downloaded |
 | Data | not yet downloaded; sources and licenses in `data/README.md` |
 | Code | not yet written; order of the scripts in `code/README.md` |
 

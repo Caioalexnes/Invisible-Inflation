@@ -3,6 +3,7 @@ message: "If you use this code or plan, please cite it as below."
 title: "The Range of Invisible Inflation: A Physical Floor and a Monetary Ceiling: Code, Data and Pre-Analysis Plan"
 version: "pap-v1.0"
 date-released: 2026-12-15
+doi: "10.5281/zenodo.25260199"
 authors:
   - family-names: Cunha
     given-names: "Caio A. F."
